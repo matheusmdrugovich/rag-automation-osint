@@ -1,0 +1,26 @@
+{
+  "label": "Oficina mecânica",
+  "secoes_obrigatorias": [
+    [
+      "^#\\s+\\S",
+      "Título H1"
+    ],
+    [
+      "^##\\s+📋\\s+Resumo executivo",
+      "Resumo executivo (📋, 1ª seção)"
+    ],
+    [
+      "^##\\s.*(🏢|[Ee]strutura)",
+      "Estrutura (🏢)"
+    ],
+    [
+      "^##\\s.*(💻|[Dd]igital|e-?commerce|[Pp]lataforma|[Cc]anais)",
+      "Presença/Plataforma digital (💻)"
+    ],
+    [
+      "^##\\s.*(🧾|[Ee]vid[êe]ncia|[Ff]ontes consultadas)",
+      "Evidências/Fontes (🧾)"
+    ]
+  ],
+  "enfase_sintese": "Enfatize especialidades/serviços, autorizações técnicas (oficina autorizada de X), marcas atendidas, equipamentos e localização."
+}

@@ -1,0 +1,26 @@
+{
+  "label": "Empresa diversa com frota",
+  "secoes_obrigatorias": [
+    [
+      "^#\\s+\\S",
+      "Título H1"
+    ],
+    [
+      "^##\\s+📋\\s+Resumo executivo",
+      "Resumo executivo (📋, 1ª seção)"
+    ],
+    [
+      "^##\\s.*(🏢|[Ee]strutura)",
+      "Estrutura (🏢)"
+    ],
+    [
+      "^##\\s.*(💻|[Dd]igital|e-?commerce|[Pp]lataforma|[Cc]anais)",
+      "Presença/Plataforma digital (💻)"
+    ],
+    [
+      "^##\\s.*(🧾|[Ee]vid[êe]ncia|[Ff]ontes consultadas)",
+      "Evidências/Fontes (🧾)"
+    ]
+  ],
+  "enfase_sintese": "Enfatize o RAMO PRINCIPAL (não-aftermarket) e a frota de caminhões própria (tamanho/uso); a empresa NÃO é do aftermarket — é frotista/cliente potencial."
+}

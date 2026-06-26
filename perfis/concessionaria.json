@@ -1,0 +1,26 @@
+{
+  "label": "Concessionária OEM",
+  "secoes_obrigatorias": [
+    [
+      "^#\\s+\\S",
+      "Título H1"
+    ],
+    [
+      "^##\\s+📋\\s+Resumo executivo",
+      "Resumo executivo (📋, 1ª seção)"
+    ],
+    [
+      "^##\\s.*(🏢|[Ee]strutura)",
+      "Estrutura (🏢)"
+    ],
+    [
+      "^##\\s.*(💻|[Dd]igital|e-?commerce|[Pp]lataforma|[Cc]anais)",
+      "Presença/Plataforma digital (💻)"
+    ],
+    [
+      "^##\\s.*(🧾|[Ee]vid[êe]ncia|[Ff]ontes consultadas)",
+      "Evidências/Fontes (🧾)"
+    ]
+  ],
+  "enfase_sintese": "Enfatize a MARCA OEM representada, o silo (veículos/peças/serviços), rede de filiais por cidade-UF e status de autorizada."
+}

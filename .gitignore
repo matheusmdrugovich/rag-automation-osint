@@ -1,0 +1,47 @@
+# ===== DADOS DE EMPRESA / NOTAS — NUNCA VERSIONAR =====
+# Dossiês OSINT e comparativos
+/new/
+/comparar_gemini/
+/avaliar/
+/_legacy/
+
+# Pastas do vault (notas de empresas reais)
+/Associações/
+/Autopeças/
+/Cerealistas/
+/Combustíveis/
+/Concessionários/
+/Cooperativas Agroindustriais/
+/Cooperativas de Transporte/
+/Distribuidores de Peças/
+/Empresas diversas com frota/
+/Fabricantes/
+/Implementos/
+/Montadoras/
+/Oficinas/
+/Pessoas/
+/Postos/
+/Transportadoras/
+
+# Fila, índices e correções (contêm CNPJs/dados de empresa)
+/fila_cnpjs.xlsx
+/indice-notas.csv
+/indice-notas.csv.bak*
+/correcoes.json
+/registros/homonimos_empresas.json
+
+# Docs com dados de empresa
+/Auditoria notas empresas*.md
+/Autopecas-LLM.md
+
+# ===== SEGREDOS =====
+/.gemini_api_key
+/registros/.gemini_api_key
+.env
+
+# ===== RUNTIME / CACHE / IDE =====
+/.osint_runtime/
+/.claude/
+__pycache__/
+*.pyc
+*.pyo
