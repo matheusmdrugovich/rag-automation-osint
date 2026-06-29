@@ -40,6 +40,15 @@ Não é "sempre curto" nem "sempre o nome jurídico" — é **desambiguação**.
 | Durex (fita, genérico) / Durex Adesivos (empresa) | `[[Durex Adesivos]]` | 1 (a EMPRESA, não o genérico de fita) |
 | Parker / Parker Hannifin | `[[Parker]]` | 2 |
 | Taranto / Taranto Pistões | `[[Taranto]]` | 2 |
+| EuroRicambi / Euroricambi | `[[Euroricambi]]` | grafia oficial (r minúsculo) |
+| Jost / Jost Brasil | `[[Jost]]` | 2 |
+| Norgren / IMI Norgren | `[[IMI-Norgren]]` | forma escolhida para o vault |
+| Monroe Axios (linha) **≠** Monroe | `[[Monroe Axios]]` e `[[Monroe]]` | marcas DISTINTAS — NÃO colapsar uma na outra |
+| DS / DS Indústria | `[[DS Tecnologia Automotiva]]` | 3 (sigla ambígua → razão social) |
+
+## Integridade do registro (rodar `--registro-check`)
+O canon auto-aprende e pode gerar **conflito circular** (A→B e B→A), **cadeia** (A→B→C colapsa marcas) ou **casing** (COFAP/Cofap). O registro deve ficar **limpo dos três**. Sempre que aprender/editar marcas, rodar:
+`python validar_nota_osint.py --registro-check` (exit 0 = ok). Marca distinta (ex.: Monroe Axios) **nunca** deve virar outra (Monroe).
 
 ## Como aplicar
 - **Notas futuras:** automático — o orquestrador lê `marcas_aliases.json` na canonicalização.

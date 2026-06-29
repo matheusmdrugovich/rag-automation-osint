@@ -94,4 +94,33 @@ Pastas-raiz com diacríticos: `Concessionários`, `Distribuidores de Peças`, `A
 | `_legacy/` | Código morto e scripts depreciados (apenas referência). |
 
 ---
+
+## 🆕 Atualizações 2026-06 — Motor, regras vivas e ferramentas
+
+**Motor:** o agente é o **Claude** (`claude -p` headless via `orquestrar.py`) — o Gemini CLI perdeu auth (tier descontinuado). Gemini fica como engine `gemini-api` **dormente** (HTTP, key em env). `agy`/Antigravity **não roda headless no Windows** (bug não-TTY). A "Arquitetura Gemini Unificada" acima é histórica.
+
+**Regras de conteúdo (vivas — embutidas no prompt da síntese + no gate):**
+- **Cidade = info positiva → wikilink.** Presença física (matriz/filial, MESMO baixada) vira `[[Cidade-UF]]`. Na tabela "Unidades identificadas" a coluna Cidade-UF é SEMPRE wikilink (status "baixada" vai na Observação). Auto-fix em `normalize_note`.
+- **Marca declarada pela própria empresa = comercializada CONFIRMADA → wikilink ✅.** A declaração no site/catálogo dela BASTA; não rebaixar para 🟡 nem exigir fonte externa só para linkar.
+- **Grupo econômico:** enumerar empresas-irmãs/coligadas POR NOME (snowball pelos sócios; irmãs podem ter marca/CNPJ-raiz DIFERENTE). Regra: "**N declaradas ≠ M listadas = GATILHO de busca, não lacuna**". NÃO inventar vínculo sem evidência pública (ex.: Vespor/Sky — QSA público sem Tolardo → correto NÃO listar; vínculo não-público é trabalho humano).
+- **Cautela em UMA seção:** `## ⚠️ Pontos de atenção` (sempre presente). `Divergências identificadas` só com conflito real de fonte (R16). O selo "Conferir antes de promover" foi **descontinuado/consolidado**.
+- **Marcas (canon):** as formas de wikilink são governadas por **`registros/POLITICA_MARCAS.md`** (marca de produto vs holding; sigla ambígua→forma longa; topônimo→desambigua; marca distinta NÃO colapsa). Registro deve ficar sem circular/cadeia/casing.
+
+**Gate editorial agora é SEMÂNTICO** (não numérico): refutada=corrige; inconclusiva=1 passe de rebaixamento→🟡, depois aceita. (O "piso 90" da Regra 3 acima está **aposentado**.)
+
+**Ferramentas do `validar_nota_osint.py`:**
+- `--finalize <nota>` — auto-fix + gate estrutural.
+- `--conformidade` — audita `new/` (formato pelo **timestamp** do rodapé; cautela; marcas canônicas).
+- `--canonizar [<nota>]` — aplica `marcas_aliases.json` a notas existentes. **Sem alvo = DRY-RUN**; `--apply` grava em lote.
+- `--merge-cautelas [<nota>]` — funde seções ⚠️ duplicadas; remove Divergências vazias.
+- `--registro-check` — integridade do registro de marcas (circular/cadeia/casing).
+- `python testes.py` — **suíte de regressão (69 testes); rodar SEMPRE após mexer no código.**
+
+**Otimizações em `orquestrar.py`:** valida CNPJ (dígitos) antes de gastar frentes; cache de claims 3/3 confirmados (zero-loss, com passe final completo); guard de identidade nome+cidade (sinaliza homônimo); custo por estágio no relatório.
+
+**Estado/pendência:** notas novas saem com rodapé `_Nota gerada em DD/MM/AA HH:MM:SS_` (o timestamp = formato novo). Pendente: refazer as ~66 notas Gemini antigas (sem rodapé), **deduplicando por CNPJ-raiz antes** (uma nota por empresa).
+
+**Repo:** `github.com/matheusmdrugovich/rag-automation-osint` (privado; só código/config/docs — notas e dados de empresa NÃO versionados, ver `.gitignore`).
+
+---
 *Este arquivo é a fonte autoritativa. Em caso de dúvida, siga o GEMINI.md.*
