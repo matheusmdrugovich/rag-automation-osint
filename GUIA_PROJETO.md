@@ -1,4 +1,4 @@
-# GEMINI.md - A Bíblia OSINT do Aftermarket Pesado
+# Guia do Projeto — A Bíblia OSINT do Aftermarket Pesado
 
 Este documento é a fonte soberana de regras e procedimentos para a automação OSINT do vault de inteligência comercial Drugovich. Todas as instruções contidas aqui anulam e substituem versões conflitantes em outros arquivos.
 
@@ -55,7 +55,7 @@ Para cada linha marcada como `novo` ou `em_andamento` na `fila_cnpjs.xlsx`:
 ---
 
 ## 📚 Leitura Obrigatória
-O GEMINI.md apenas resume o fluxo. As regras detalhadas continuam valendo integralmente e devem ser consultadas nestes arquivos:
+Este guia apenas resume o fluxo. As regras detalhadas continuam valendo integralmente e devem ser consultadas nestes arquivos:
 - **`prompt_padrao_diamante_v3_0.md`** -> 15 anti-padrões (AP1-AP15), linguagem cautelosa (7 níveis), template YAML de 35+ campos, referências de mercado.
 - **`Autopecas-LLM.md`** -> exemplo few-shot e template canônico de profundidade máxima.
 
@@ -123,4 +123,4 @@ Pastas-raiz com diacríticos: `Concessionários`, `Distribuidores de Peças`, `A
 **Repo:** `github.com/matheusmdrugovich/rag-automation-osint` (privado; só código/config/docs — notas e dados de empresa NÃO versionados, ver `.gitignore`).
 
 ---
-*Este arquivo é a fonte autoritativa. Em caso de dúvida, siga o GEMINI.md.*
+*Este arquivo (GUIA_PROJETO.md) é a fonte autoritativa do projeto.*

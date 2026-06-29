@@ -96,7 +96,7 @@ LENSES = [
     ("digital-comercial", "site, e-commerce, preços, catálogo, montadoras/marcas atendidas, redes."),
     ("mercado", "porte, faturamento, prêmios, posição competitiva, processos/reputação."),
 ]
-ENGINE_LABEL = {"claude": "Claude", "gemini": "Gemini", "agy": "Antigravity", "antigravity": "Antigravity",
+ENGINE_LABEL = {"claude": "Claude", "gemini": "Gemini",
                 "gemini-api": "Gemini API", "gemini_api": "Gemini API"}
 
 def load_config(root, cli_overrides):
@@ -203,21 +203,13 @@ def _is_transient(s):
         "rate_limit", "429", "try again", "temporarily", "server-side", "timeout", "econnreset"))
 
 def _engine_cmd(engine, trigger, tools, budget):
-    """Comando do motor. (cmd, use_json).
-    NOTA agy/Antigravity (v2.1.4): NÃO funciona headless no Windows. Três bloqueios:
-      1) bug de não-TTY — `agy -p` descarta o stdout sob subprocess/pipe (saída vazia, exit 0);
-         workaround oficial usa `script` (Linux/macOS), não há equivalente Windows;
-      2) prompt só por argumento (não lê stdin) -> estoura o limite ~32k de linha de comando do Windows;
-      3) runtime Electron pesado (sobe language_server + HTTPS local a cada chamada) -> inviável p/ fan-out.
-    Por isso 'agy' é barrado em invoke_agent (gate agy_headless_ok). Flags abaixo já corrigidas
-    (--dangerously-skip-permissions, --print, flags ANTES do prompt) p/ quando o bug de não-TTY for resolvido."""
+    """Comando do motor (subprocess de CLI). (cmd, use_json). Motor real = Claude.
+    gemini-api é tratado à parte em invoke_agent (HTTP, dormente)."""
     if engine == "claude":
         return (["claude", "-p", trigger, "--allowedTools", tools,
                  "--max-budget-usd", str(budget), "--output-format", "json"], True)
-    if engine in ("agy", "antigravity"):
-        return (["agy", "--dangerously-skip-permissions", "--print", trigger], False)
     if engine == "gemini":
-        return (["gemini", "-y", "-p", trigger], False)   # requer GEMINI_API_KEY
+        return (["gemini", "-y", "-p", trigger], False)   # requer GEMINI_API_KEY (CLI; dormente)
     return (None, False)
 
 # ------------------------------------------------------------
@@ -329,15 +321,6 @@ def invoke_agent(cfg, full_prompt, tools, budget, timeout,
     last = {"ok": False, "text": "", "cost": 0.0, "error": "sem motor"}
     limit_exc = None
     for idx, engine in enumerate(engines):
-        # Gate agy/Antigravity: trava headless no Windows (bug de não-TTY + Electron). Falha NA HORA
-        # com motivo claro, em vez de pendurar minutos em retries vazios. Reabilite com agy_headless_ok=True.
-        if engine in ("agy", "antigravity") and not cfg.get("agy_headless_ok"):
-            msg = ("motor 'agy' não roda headless no Windows nesta versão (bug de não-TTY do Antigravity CLI: "
-                   "stdout descartado sob subprocess; prompt só por argumento; runtime Electron). Use --engine claude.")
-            last = {"ok": False, "text": "", "cost": 0.0, "error": msg}
-            if idx < len(engines) - 1:
-                print(f"      [motor] 'agy' indisponível (headless) -> fallback p/ '{engines[idx+1]}'", flush=True); continue
-            print(f"      [motor] {msg}", flush=True); continue
         # Motor 'gemini-api': chamada HTTP (não é subprocess de CLI).
         if engine in ("gemini-api", "gemini_api"):
             try:
@@ -436,7 +419,7 @@ def synthesize(cfg, empresa, cnpj, cache_dir, note_path, fix_notes=None):
 sobre a empresa abaixo, a partir dos ACHADOS das 6 frentes de pesquisa.
 
 LEIA com a ferramenta Read o padrão exato antes de redigir:
-- GEMINI.md
+- GUIA_PROJETO.md
 - prompt_padrao_diamante_v3_0.md
 
 EMPRESA: {empresa}
@@ -1177,7 +1160,7 @@ def main():
     ap.add_argument("--once", help="Processar 1 alvo: CNPJ ou nome (não precisa estar na fila)")
     ap.add_argument("--hint", help="Nome da empresa (usado com --once quando se passa só o CNPJ)")
     ap.add_argument("--dry-run", action="store_true", help="Mostra prompts/custo-teto sem chamar o motor")
-    ap.add_argument("--engine", choices=["claude", "gemini", "gemini-api", "agy", "antigravity"], help="Motor de pesquisa")
+    ap.add_argument("--engine", choices=["claude", "gemini", "gemini-api"], help="Motor de pesquisa")
     ap.add_argument("--gemini-model", help="Modelo da API Gemini (ex.: gemini-2.5-flash, gemini-2.5-pro)")
     ap.add_argument("--max-rounds", type=int, help="Limite de rodadas por CNPJ")
     ap.add_argument("--limit", type=int, help="Máx. de CNPJs a processar da fila")

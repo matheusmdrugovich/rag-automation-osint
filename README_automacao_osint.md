@@ -32,7 +32,7 @@ python validar_nota_osint.py --indexar "new/Nome.md"
 ```
 
 ## 📖 Regras e Procedimentos
-Consulte o arquivo **[[GEMINI.md]]** para a documentação soberana sobre:
+Consulte o arquivo **[[GUIA_PROJETO.md]]** para a documentação soberana sobre:
 -   Padrão-Diamante v3.0.
 -   Ciclo operacional por CNPJ (6 rodadas).
 -   Critérios de Gate Duplo (Técnico + Editorial).

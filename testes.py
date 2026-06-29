@@ -116,10 +116,6 @@ check(len(_json.loads(_ap.read_text(encoding="utf-8"))) >= 3, "save_aliases: reg
 o.save_aliases(_tmpd, {"A": "1", "B": "2", "C": "3", "D": "4"})
 check("D" in _json.loads(_ap.read_text(encoding="utf-8")), "save_aliases: cresce normalmente (aprende novo)")
 
-# ---- agy: barrado headless no Windows (não pendura o orquestrador) ----
-_r = o.invoke_agent({"engines": ["agy"]}, "x", "WebSearch", 0.1, 5, trigger="t")
-check(_r["ok"] is False and "headless" in (_r.get("error") or ""), "agy: falha-rápido headless (não trava)")
-
 # ---- gemini-api: sem key -> erro claro (não crasha, não chama rede) ----
 import os as _os
 _os.environ.pop("GEMINI_API_KEY", None); _os.environ.pop("GOOGLE_API_KEY", None)
